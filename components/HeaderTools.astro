@@ -1,0 +1,90 @@
+---
+import IconGithub from '../icons/github.svg'
+import IconMoon from '../icons/moon.svg'
+import IconSun from '../icons/sun.svg'
+import Button from './Button.astro'
+
+interface Props {
+  githubLabel?: string
+  githubHref?: string
+  themeLabel?: string
+}
+
+let {
+  themeLabel = 'Toggle theme',
+  githubLabel = 'GitHub',
+  githubHref,
+} = Astro.props
+---
+
+<Button
+  data-mootant-toggle-theme
+  aria-label={themeLabel}
+  color="tertiary"
+  square
+>
+  <IconSun class="icon icon-dark" />
+  <IconMoon class="icon icon-light" />
+</Button>
+{githubHref && (
+  <Button
+    data-track="github: opened from header"
+    rel="noopener noreferrer"
+    aria-label={githubLabel}
+    href={githubHref}
+    color="tertiary"
+    target="_blank"
+    tag="a"
+    square
+  >
+    <IconGithub class="icon" />
+  </Button>
+)}
+
+<script>
+  import { initializeTheme } from './internal/initialize-theme'
+  import { track } from './internal/track'
+
+  if (!document.querySelector('script[data-mootant-theme="ready"]')) {
+    initializeTheme()
+  }
+
+  document.addEventListener('click', event => {
+    let toggle = (event.target as Element).closest(
+      '[data-mootant-toggle-theme]',
+    )
+    if (!toggle) {
+      return
+    }
+    let theme: 'light' | 'dark' =
+      document.documentElement.dataset['theme'] === 'dark' ? 'light' : 'dark'
+    document.documentElement.dataset['theme'] = theme
+    try {
+      localStorage.setItem('theme', theme)
+    } catch {
+      /* The selected theme still applies to this page. */
+    }
+    track(toggle, `theme: ${theme}`)
+  })
+</script>
+
+<style>
+  .icon {
+    inline-size: var(--size-icon-m);
+    block-size: var(--size-icon-m);
+  }
+
+  .icon-dark {
+    display: none;
+  }
+
+  :global([data-theme='dark']) {
+    .icon-dark {
+      display: block;
+    }
+
+    .icon-light {
+      display: none;
+    }
+  }
+</style>

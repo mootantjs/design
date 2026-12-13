@@ -1,0 +1,39 @@
+---
+import type { HTMLAttributes } from 'astro/types'
+
+import Container from './Container.astro'
+
+type Props = HTMLAttributes<'body'>
+---
+
+<body {...Astro.props}>
+  {Astro.slots.has('banner') && (
+    <div
+      class="banner"
+      role="note"
+    >
+      <Container
+        class="text"
+        tag="p"
+      >
+        <slot name="banner" />
+      </Container>
+    </div>
+  )}
+  <slot />
+</body>
+
+<style>
+  .banner {
+    padding-block: var(--space-2xs);
+    color: var(--color-content-on-brand);
+    background: var(--color-background-brand);
+  }
+
+  .text {
+    margin-block: 0;
+    font: var(--font-xs);
+    text-align: center;
+    text-wrap: balance;
+  }
+</style>

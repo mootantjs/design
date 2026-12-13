@@ -1,0 +1,105 @@
+---
+import type { HTMLAttributes } from 'astro/types'
+
+import IconChevronRight from '../icons/chevron-right.svg'
+import IconHome from '../icons/home.svg'
+
+type Props = {
+  items: readonly { title: string; href?: string }[]
+  homeLabel?: string
+  homeHref?: string
+} & HTMLAttributes<'nav'>
+
+let {
+  'aria-label': label = 'Breadcrumbs',
+  homeHref = import.meta.env.BASE_URL,
+  homeLabel = 'Home',
+  items,
+  ...attributes
+} = Astro.props
+---
+
+{items.length > 0 && (
+  <nav
+    aria-label={label}
+    {...attributes}
+  >
+    <ol class="list">
+      <li class="item">
+        <a
+          aria-label={homeLabel}
+          class="nav-link link"
+          href={homeHref}
+        >
+          <IconHome
+            aria-hidden="true"
+            class="icon"
+          />
+        </a>
+      </li>
+      {items.map(({ title, href }, index) => (
+        <li class="item">
+          <IconChevronRight
+            aria-hidden="true"
+            class="icon"
+          />
+          {href && index < items.length - 1 ?
+            <a
+              class="nav-link link"
+              {href}
+            >
+              {title}
+            </a>
+          : <span
+              aria-current={index === items.length - 1 ? 'page' : undefined}
+              class="text"
+            >
+              {title}
+            </span>
+          }
+        </li>
+      ))}
+    </ol>
+  </nav>
+)}
+
+<style>
+  .list {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    padding-inline-start: 0;
+    margin-block: 0;
+    margin-inline-start: calc(0px - var(--space-xs));
+    font: var(--font-xs);
+    color: var(--color-content-secondary);
+    list-style-type: '';
+  }
+
+  .item {
+    display: flex;
+    flex-wrap: nowrap;
+    align-items: center;
+    margin-block: 0;
+  }
+
+  .link {
+    display: flex;
+    flex-wrap: nowrap;
+    padding: var(--space-2xs) var(--space-xs);
+  }
+
+  .text {
+    padding: var(--space-2xs) var(--space-xs);
+
+    &[aria-current='page'] {
+      color: var(--color-content-primary);
+    }
+  }
+
+  .icon {
+    flex-shrink: 0;
+    inline-size: var(--size-icon-xs);
+    block-size: var(--size-icon-xs);
+  }
+</style>

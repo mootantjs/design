@@ -1,0 +1,255 @@
+---
+import type { HTMLAttributes, SvgComponent } from 'astro/types'
+
+import Typography from './Typography.astro'
+import Container from './Container.astro'
+import Wordmark from './Wordmark.astro'
+import Button from './Button.astro'
+
+type Props = {
+  sections?: readonly { links: readonly Link[]; title: string }[]
+  socialLinks?: readonly ({ icon: SvgComponent } & Link)[]
+  navigationLabel?: string
+  socialLabel?: string
+  homeLabel?: string
+  homeHref?: string
+} & HTMLAttributes<'footer'>
+
+interface Link {
+  title: string
+  href: string
+}
+
+let {
+  homeHref = import.meta.env.BASE_URL,
+  socialLabel = 'Social media',
+  navigationLabel = 'Footer',
+  homeLabel = 'Home',
+  class: className,
+  socialLinks = [],
+  sections = [],
+  ...attributes
+} = Astro.props
+
+let externalUrl = /^(?:https?:)?\/\//iu
+let navigation = sections.filter(section => section.links.length > 0)
+let hasNavigation = navigation.length > 0
+let hasBrand = hasNavigation || Astro.slots.has('brand')
+let hasContent = Astro.slots.has('default') || socialLinks.length > 0
+---
+
+{(hasContent || hasBrand) && (
+  <footer
+    class:list={['footer', className]}
+    {...attributes}
+  >
+    {hasBrand && (
+      <Container
+        class:list={{ navigation: hasNavigation, brand: !hasNavigation }}
+      >
+        {hasNavigation && (
+          <nav
+            aria-label={navigationLabel}
+            class="navigation-links"
+          >
+            {navigation.map(section => (
+              <div>
+                <Typography
+                  color="primary"
+                  size="m"
+                  tag="h2"
+                  mbe="m"
+                  bold
+                >
+                  {section.title}
+                </Typography>
+                <ul class="links">
+                  {section.links.map(({ title, href }) => {
+                    let external = externalUrl.test(href)
+                    return (
+                      <li class="item">
+                        <a
+                          rel={external ? 'noopener noreferrer' : undefined}
+                          target={external ? '_blank' : undefined}
+                          class="link navigation-link"
+                          {href}
+                        >
+                          {title}
+                        </a>
+                      </li>
+                    )
+                  })}
+                </ul>
+              </div>
+            ))}
+          </nav>
+        )}
+        <a
+          aria-label={homeLabel}
+          class="home-link"
+          href={homeHref}
+        >
+          <slot name="brand">
+            <Wordmark
+              aria-hidden="true"
+              class="wordmark"
+            />
+          </slot>
+        </a>
+      </Container>
+    )}
+    {hasContent && (
+      <Container class="content">
+        {Astro.slots.has('default') && (
+          <div class="license">
+            <slot />
+          </div>
+        )}
+        {socialLinks.length > 0 && (
+          <nav
+            aria-label={socialLabel}
+            class="social-links"
+          >
+            {socialLinks.map(({ icon: Icon, title, href }) => (
+              <Button
+                data-track={`${title.toLowerCase()}: opened from footer`}
+                rel="me noopener noreferrer"
+                aria-label={title}
+                color="tertiary"
+                target="_blank"
+                tag="a"
+                {href}
+                square
+              >
+                <Icon
+                  aria-hidden="true"
+                  class="icon"
+                />
+              </Button>
+            ))}
+          </nav>
+        )}
+      </Container>
+    )}
+  </footer>
+)}
+
+<style>
+  .footer {
+    padding-block: var(--space-xl);
+    border-block-start: 1px solid var(--color-border-primary);
+    transition: border-color 300ms;
+  }
+
+  .navigation {
+    display: grid;
+    gap: var(--space-xl);
+    align-items: start;
+    padding-block: var(--space-m) var(--space-2xl);
+
+    @media (width >= 1000px) {
+      grid-template-columns: [links] minmax(0, 1fr) [brand] auto;
+    }
+  }
+
+  .navigation-links {
+    display: grid;
+    grid-template-columns: repeat(2, [section] minmax(0, 1fr));
+    gap: var(--space-xl) var(--space-l);
+
+    @media (width >= 600px) {
+      grid-template-columns: repeat(4, [section] minmax(0, 1fr));
+    }
+
+    @media (width < 360px) {
+      grid-template-columns: [section] minmax(0, 1fr);
+    }
+  }
+
+  .links {
+    display: flex;
+    flex-flow: column nowrap;
+    gap: var(--space-4xs);
+    padding-inline-start: 0;
+    margin-block: 0;
+    font: var(--font-xs);
+    list-style-type: '';
+  }
+
+  .item {
+    margin-block: 0;
+  }
+
+  .navigation-link {
+    display: inline-block;
+    padding-block: var(--space-4xs);
+
+    @media (hover: hover) {
+      &:hover {
+        color: var(--color-content-brand);
+      }
+    }
+  }
+
+  .home-link {
+    display: inline-flex;
+    flex-flow: row nowrap;
+    justify-self: start;
+
+    .navigation & {
+      @media (width >= 1000px) {
+        margin-block-start: calc(0px - var(--space-s));
+      }
+    }
+  }
+
+  .wordmark {
+    inline-size: 180px;
+    block-size: auto;
+  }
+
+  .content {
+    display: flex;
+    flex-flow: row wrap;
+    gap: var(--space-l);
+    justify-content: space-between;
+
+    @media (width < 600px) {
+      flex-flow: column-reverse nowrap;
+    }
+
+    .brand + & {
+      margin-block-start: var(--space-l);
+    }
+  }
+
+  .license {
+    font: var(--font-xs);
+    color: var(--color-content-secondary);
+
+    & :global(p) {
+      margin-block: 0;
+    }
+
+    & :global(p + p) {
+      margin-block-start: var(--space-2xs);
+    }
+  }
+
+  .link,
+  .license :global(a) {
+    color: var(--color-content-primary);
+    text-decoration: none;
+  }
+
+  .social-links {
+    display: flex;
+    flex-flow: row nowrap;
+    gap: var(--space-m);
+  }
+
+  .icon {
+    inline-size: var(--size-icon-m);
+    block-size: var(--size-icon-m);
+  }
+</style>

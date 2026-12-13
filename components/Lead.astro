@@ -1,0 +1,55 @@
+---
+import type { HTMLAttributes } from 'astro/types'
+
+import Typography from './Typography.astro'
+
+type Props = {
+  color?: 'primary' | 'brand'
+  quote?: boolean
+  muted?: string
+} & Omit<HTMLAttributes<'p'>, 'color'>
+
+let {
+  class: className,
+  color = 'brand',
+  quote = false,
+  muted,
+  ...attributes
+} = Astro.props
+---
+
+<Typography
+  class:list={['lead', { quote }, className, color]}
+  color="primary"
+  align="start"
+  size="l"
+  {...attributes}
+>
+  {muted && [<span class="muted">{muted}</span>, ' ']}
+  <slot />
+</Typography>
+
+<style>
+  .lead {
+    text-wrap: balance;
+  }
+
+  .quote {
+    padding-inline-start: var(--space-m);
+    border-inline-start-style: solid;
+    border-inline-start-width: 8px;
+    border-radius: var(--border-radius-s);
+  }
+
+  .brand {
+    border-color: var(--color-border-brand);
+  }
+
+  .primary {
+    border-color: var(--color-border-primary);
+  }
+
+  .muted {
+    color: var(--color-content-secondary);
+  }
+</style>

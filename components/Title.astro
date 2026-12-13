@@ -1,0 +1,25 @@
+---
+import type { HTMLAttributes, HTMLTag } from 'astro/types'
+
+import Typography from './Typography.astro'
+
+type Props<Tag extends HTMLTag = 'h2'> = {
+  mbe?: '2xs' | 'xs' | 'xl' | 's' | 'm' | 'l'
+  align?: 'center' | 'start' | 'end'
+  bold?: boolean
+  tag?: Tag
+} & Omit<HTMLAttributes<Tag>, 'color' | 'size'>
+
+let { align = 'center', tag = 'h2', mbe = 'l', ...attributes } = Astro.props
+---
+
+<Typography
+  color="primary"
+  size="3xl"
+  {align}
+  {mbe}
+  {tag}
+  {...attributes}
+>
+  <slot />
+</Typography>

@@ -1,0 +1,77 @@
+---
+import type { HTMLAttributes, SvgComponent } from 'astro/types'
+
+type Props = (
+  | ({
+      target?: undefined
+      href?: undefined
+      rel?: undefined
+    } & HTMLAttributes<'span'>)
+  | (Omit<HTMLAttributes<'a'>, 'href'> & { href: string })
+) & {
+  font?: 'base' | 'code'
+  icon?: SvgComponent
+}
+
+let {
+  class: className,
+  font = 'code',
+  icon: Icon,
+  target,
+  href,
+  rel,
+  ...attributes
+} = Astro.props
+
+let Tag: 'span' | 'a' = href ? 'a' : 'span'
+---
+
+<Tag
+  class:list={[
+    'badge',
+    { 'font-base': font === 'base', 'card-link': href, static: !href },
+    className,
+  ]}
+  rel={rel ?? (target === '_blank' ? 'noopener noreferrer' : undefined)}
+  {target}
+  {href}
+  {...attributes}
+>
+  {Icon && (
+    <Icon
+      aria-hidden="true"
+      class="icon"
+    />
+  )}
+  <slot />
+</Tag>
+
+<style>
+  .badge {
+    display: inline-flex;
+    flex-flow: row nowrap;
+    gap: var(--space-2xs);
+    align-items: end;
+    padding: var(--space-2xs) var(--space-xs);
+    font: normal var(--font-size-2xs) / 1 var(--font-family-code);
+    color: var(--color-content-primary);
+    white-space: nowrap;
+    text-decoration: none;
+    border-radius: var(--border-radius-s);
+  }
+
+  .static {
+    background: var(--color-background-secondary);
+    border: 1px solid var(--color-border-primary);
+  }
+
+  .font-base {
+    font-family: var(--font-family-base);
+  }
+
+  .icon {
+    flex-shrink: 0;
+    inline-size: var(--size-icon-xs);
+    block-size: var(--size-icon-xs);
+  }
+</style>

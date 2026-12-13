@@ -1,0 +1,9 @@
+---
+import type { HTMLAttributes } from 'astro/types'
+
+import WordmarkSvg from '../branding/wordmark.svg'
+
+type Props = HTMLAttributes<'svg'>
+---
+
+<WordmarkSvg {...Astro.props} />

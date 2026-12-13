@@ -1,0 +1,15 @@
+---
+import type { HTMLAttributes } from 'astro/types'
+
+type Props = HTMLAttributes<'html'>
+
+let { lang = 'en', ...props } = Astro.props
+---
+
+<!doctype html>
+<html
+  {lang}
+  {...props}
+>
+  <slot />
+</html>

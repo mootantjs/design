@@ -1,0 +1,52 @@
+---
+import type { HTMLAttributes } from 'astro/types'
+
+type Props = (
+  | (Omit<HTMLAttributes<'a'>, 'href'> & { href: string })
+  | (HTMLAttributes<'span'> & { href?: undefined })
+) & {
+  version: string
+}
+
+let {
+  'data-track': trackEvent,
+  class: className,
+  version,
+  href,
+  ...attributes
+} = Astro.props
+
+let Tag: 'span' | 'a' = href ? 'a' : 'span'
+---
+
+<Tag
+  data-track={trackEvent ?? (href ? 'release notes: opened' : undefined)}
+  class:list={['version-badge', className]}
+  {href}
+  {...attributes}
+>
+  {version.startsWith('v') ? version : `v${version}`}
+</Tag>
+
+<style>
+  .version-badge {
+    display: inline-flex;
+    flex-flow: nowrap;
+    align-items: center;
+    justify-content: center;
+    padding: var(--space-2xs) var(--space-xs);
+    font: 600 var(--font-size-2xs) / 1 var(--font-family-code);
+    color: inherit;
+    text-decoration: none;
+    background: var(--color-background-tertiary);
+    border-radius: var(--border-radius-m);
+
+    &:focus-visible {
+      background: var(--color-overlay-brand);
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      transition: all 300ms;
+    }
+  }
+</style>

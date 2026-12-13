@@ -1,0 +1,40 @@
+---
+import type { HTMLAttributes, HTMLTag } from 'astro/types'
+
+type Props<Tag extends HTMLTag = 'div'> = {
+  size?: 's' | 'm'
+  tag?: Tag
+} & HTMLAttributes<Tag>
+
+let {
+  class: className,
+  tag: Tag = 'div',
+  size = 'm',
+  ...attributes
+} = Astro.props
+---
+
+<Tag
+  class:list={['container', `size-${size}`, className]}
+  {...attributes}
+>
+  <slot />
+</Tag>
+
+<style>
+  .container {
+    inline-size: min(100%, var(--max-size));
+    block-size: 100%;
+    padding-inline: var(--space-l);
+    margin-inline: auto;
+    container-type: inline-size;
+  }
+
+  .size-m {
+    --max-size: 1320px;
+  }
+
+  .size-s {
+    --max-size: 860px;
+  }
+</style>

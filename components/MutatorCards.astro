@@ -1,0 +1,30 @@
+---
+import type { HTMLAttributes } from 'astro/types'
+
+import MutantDiff from './MutantDiff.astro'
+import Cards from './Cards.astro'
+import Card from './Card.astro'
+
+type Props = {
+  mutators: readonly {
+    example: { before: string; after: string }
+    shortDescription: string
+    title: string
+    href: string
+  }[]
+} & HTMLAttributes<'ul'>
+
+let { mutators, ...attributes } = Astro.props
+---
+
+<Cards {...attributes}>
+  {mutators.map(({ shortDescription, example, title, href }) => (
+    <Card
+      {title}
+      {href}
+    >
+      <MutantDiff {...example} />
+      <p>{shortDescription}</p>
+    </Card>
+  ))}
+</Cards>

@@ -1,0 +1,203 @@
+---
+import jetbrainsMono from '../fonts/jetbrains-mono.woff2?url'
+import { initializeTheme } from './internal/initialize-theme'
+import soraRegular from '../fonts/sora-regular.woff2?url'
+import soraBold from '../fonts/sora-bold.woff2?url'
+
+interface Props {
+  type?: 'article' | 'website'
+  keywords?: readonly string[]
+  canonical?: string | URL
+  image?: string | URL
+  description: string
+  imageAlt?: string
+  siteName: string
+  author?: string
+  locale?: string
+  title?: string
+  csp?: boolean
+}
+
+let {
+  locale = Astro.currentLocale ?? 'en',
+  type = 'website',
+  csp = false,
+  description,
+  canonical,
+  keywords,
+  imageAlt,
+  siteName,
+  author,
+  image,
+  title,
+} = Astro.props
+
+/* The meta tag cannot read CSS variables, so it repeats the page background of
+   each theme, `--color-background-primary` from `styles/colors.css`. */
+const THEME_COLORS = { light: '#f4f2ec', dark: '#16171b' }
+
+let themeScript = `(${initializeTheme.toString()})()`
+/* With `build.format: 'file'` the page address ends in `.html`, which servers
+   leave out of the public address: `/guide/intro.html` is `/guide/intro`. */
+let pathname = Astro.url.pathname
+  .replace(/\.html$/u, '')
+  .replace(/(?<=^|\/)index$/u, '')
+let isHome =
+  pathname.replace(/\/$/u, '') === import.meta.env.BASE_URL.replace(/\/$/u, '')
+let pageTitle = siteName
+if (title && title !== siteName) {
+  pageTitle = isHome ? `${siteName} | ${title}` : `${title} | ${siteName}`
+}
+
+let origin = Astro.site ?? (Astro.isPrerendered ? undefined : Astro.url)
+let pageUrl = origin && new URL(pathname, origin)
+let canonicalUrl = canonical ? URL.parse(canonical, pageUrl) : pageUrl
+let imageUrl = image && URL.parse(image, canonicalUrl ?? pageUrl)
+
+if (csp) {
+  let encoder = new TextEncoder()
+  let digest = await crypto.subtle.digest(
+    'SHA-256',
+    encoder.encode(themeScript),
+  )
+  let hash = btoa(String.fromCharCode(...new Uint8Array(digest)))
+  Astro.csp?.insertScriptHash(`sha256-${hash}`)
+}
+---
+
+<head>
+  <meta charset="utf-8" />
+  <meta
+    content="width=device-width,initial-scale=1"
+    name="viewport"
+  />
+  <meta
+    content="light dark"
+    name="color-scheme"
+  />
+  <meta
+    data-light={THEME_COLORS.light}
+    data-dark={THEME_COLORS.dark}
+    content={THEME_COLORS.light}
+    name="theme-color"
+  />
+  <script
+    set:html={themeScript}
+    data-mootant-theme
+    is:inline
+  />
+  {[soraRegular, soraBold, jetbrainsMono].map(href => (
+    <link
+      type="font/woff2"
+      rel="preload"
+      crossorigin
+      as="font"
+      {href}
+    />
+  ))}
+
+  <title>{pageTitle}</title>
+  <meta
+    content={description}
+    name="description"
+  />
+  {author && (
+    <meta
+      content={author}
+      name="author"
+    />
+  )}
+  {canonicalUrl && (
+    <link
+      href={canonicalUrl.href}
+      rel="canonical"
+    />
+  )}
+
+  <meta
+    property="og:site_name"
+    content={siteName}
+  />
+  <meta
+    property="og:type"
+    content={type}
+  />
+  <meta
+    content={locale.replaceAll('-', '_')}
+    property="og:locale"
+  />
+  <meta
+    property="og:title"
+    content={pageTitle}
+  />
+  <meta
+    property="og:description"
+    content={description}
+  />
+  {canonicalUrl && (
+    <meta
+      content={canonicalUrl.href}
+      property="og:url"
+    />
+  )}
+  {imageUrl && (
+    <meta
+      content={imageUrl.href}
+      property="og:image"
+    />
+  )}
+  {imageUrl && imageAlt && (
+    <meta
+      property="og:image:alt"
+      content={imageAlt}
+    />
+  )}
+  {type === 'article' && (
+    <>
+      {author && (
+        <meta
+          property="article:author"
+          content={author}
+        />
+      )}
+      {keywords?.map(keyword => (
+        <meta
+          property="article:tag"
+          content={keyword}
+        />
+      ))}
+    </>
+  )}
+
+  <meta
+    content={imageUrl ? 'summary_large_image' : 'summary'}
+    name="twitter:card"
+  />
+  <meta
+    name="twitter:title"
+    content={pageTitle}
+  />
+  <meta
+    name="twitter:description"
+    content={description}
+  />
+  {canonicalUrl && (
+    <meta
+      content={canonicalUrl.href}
+      name="twitter:url"
+    />
+  )}
+  {imageUrl && (
+    <meta
+      content={imageUrl.href}
+      name="twitter:image"
+    />
+  )}
+  {imageUrl && imageAlt && (
+    <meta
+      name="twitter:image:alt"
+      content={imageAlt}
+    />
+  )}
+  <slot />
+</head>
