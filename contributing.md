@@ -1,12 +1,12 @@
 # Contributing
 
-`@mootant/ui` contains the Astro components and visual assets shared across
+`@mootant/design` contains the Astro components and visual assets shared across
 Mootant projects. For import paths and usage examples, see the
 [README](readme.md).
 
 ## Reporting Issues
 
-Search the [existing issues](https://github.com/mootantjs/ui/issues) before
+Search the [existing issues](https://github.com/mootantjs/design/issues) before
 opening a new one. For a bug, include the package version, the import path, the
 smallest example that reproduces it, and what you expected to happen. For a
 rendering issue, include the Astro version, browser and a screenshot that shows
@@ -56,9 +56,9 @@ what happened to it, such as `search: opened`.
 Keep component-specific styles in the `.astro` file and use the existing color,
 size and spacing variables from `styles/`. Add a variable to `styles/colors.css`
 instead of writing a color in a component. To check a visual change, render the
-component in an Astro page that imports `@mootant/ui/styles/index.css`. Compare
-the light and dark themes. For links and buttons, also check keyboard focus and
-activation.
+component in an Astro page that imports `@mootant/design/styles/index.css`.
+Compare the light and dark themes. For links and buttons, also check keyboard
+focus and activation.
 
 ## Checks
 

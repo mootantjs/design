@@ -1,25 +1,25 @@
-# Mootant UI
+# Mootant Design
 
-<a href="https://raw.githubusercontent.com/mootantjs/ui/main/branding/logo-light.svg#gh-light-mode-only">
+<a href="https://raw.githubusercontent.com/mootantjs/design/main/branding/logo-light.svg#gh-light-mode-only">
   <img
-    src="https://raw.githubusercontent.com/mootantjs/ui/main/branding/logo-light.svg"
+    src="https://raw.githubusercontent.com/mootantjs/design/main/branding/logo-light.svg"
     alt="Mootant Logo"
     align="right"
     width="160"
   />
 </a>
 
-<a href="https://raw.githubusercontent.com/mootantjs/ui/main/branding/logo-dark.svg#gh-dark-mode-only">
+<a href="https://raw.githubusercontent.com/mootantjs/design/main/branding/logo-dark.svg#gh-dark-mode-only">
   <img
-    src="https://raw.githubusercontent.com/mootantjs/ui/main/branding/logo-dark.svg"
+    src="https://raw.githubusercontent.com/mootantjs/design/main/branding/logo-dark.svg"
     alt="Mootant Logo"
     align="right"
     width="160"
   />
 </a>
 
-[![Version](https://img.shields.io/npm/v/@mootant/ui.svg?color=b8f12a&labelColor=f4f2ec)](https://npmjs.com/package/@mootant/ui)
-[![GitHub License](https://img.shields.io/badge/license-MIT-232428.svg?color=b8f12a&labelColor=f4f2ec)](https://github.com/mootantjs/ui/blob/main/license.md)
+[![Version](https://img.shields.io/npm/v/@mootant/design.svg?color=b8f12a&labelColor=f4f2ec)](https://npmjs.com/package/@mootant/design)
+[![GitHub License](https://img.shields.io/badge/license-MIT-232428.svg?color=b8f12a&labelColor=f4f2ec)](https://github.com/mootantjs/design/blob/main/license.md)
 
 Shared UI for Mootant.
 
@@ -31,7 +31,7 @@ and fonts directly from the package.
 ## Installation
 
 ```sh
-pnpm add @mootant/ui
+pnpm add @mootant/design
 ```
 
 The components work with Astro 7.4.14 or later in the 7.x series. CSS, SVG and
@@ -49,10 +49,10 @@ Astro adds the styles of every component in that file to the page.
 
 ```astro
 ---
-import Container from '@mootant/ui/components/Container.astro'
-import Badge from '@mootant/ui/components/Badge.astro'
-import GithubIcon from '@mootant/ui/icons/github.svg'
-import '@mootant/ui/styles/index.css'
+import Container from '@mootant/design/components/Container.astro'
+import Badge from '@mootant/design/components/Badge.astro'
+import GithubIcon from '@mootant/design/icons/github.svg'
+import '@mootant/design/styles/index.css'
 ---
 
 <Container>
@@ -83,14 +83,14 @@ example, a layout in `src/layouts/` can read the version from the plugin's
 
 ```astro
 ---
-import Footer from '@mootant/ui/components/Footer.astro'
-import Header from '@mootant/ui/components/Header.astro'
-import Search from '@mootant/ui/components/Search.astro'
-import Body from '@mootant/ui/components/Body.astro'
-import Head from '@mootant/ui/components/Head.astro'
-import Html from '@mootant/ui/components/Html.astro'
+import Footer from '@mootant/design/components/Footer.astro'
+import Header from '@mootant/design/components/Header.astro'
+import Search from '@mootant/design/components/Search.astro'
+import Body from '@mootant/design/components/Body.astro'
+import Head from '@mootant/design/components/Head.astro'
+import Html from '@mootant/design/components/Html.astro'
 import { version } from '../../package.json'
-import '@mootant/ui/styles/index.css'
+import '@mootant/design/styles/index.css'
 
 const homeHref = '/my-plugin/'
 const githubHref = 'https://github.com/example/my-plugin'
@@ -208,7 +208,7 @@ returns.
 
 ```ts
 import { rehypeHeadingIds, unified } from '@astrojs/markdown-remark'
-import { rehypeSearchSections } from '@mootant/ui'
+import { rehypeSearchSections } from '@mootant/design'
 import { defineConfig } from 'astro/config'
 
 export default defineConfig({
@@ -226,11 +226,11 @@ headings, the page title last.
 
 ```ts
 // src/pages/search-index.json.ts
-import type { SearchSection } from '@mootant/ui'
+import type { SearchSection } from '@mootant/design'
 import type { APIRoute } from 'astro'
 
 import { getCollection, render } from 'astro:content'
-import { getSearchDocuments } from '@mootant/ui'
+import { getSearchDocuments } from '@mootant/design'
 
 export const GET: APIRoute = async () => {
   let pages = await getCollection('docs')
@@ -250,7 +250,7 @@ export const GET: APIRoute = async () => {
 
 ### Content
 
-`@mootant/ui/styles/article.css` styles Markdown content inside `<article>`:
+`@mootant/design/styles/article.css` styles Markdown content inside `<article>`:
 headings, lists, inline code, quotes, tables and `details`. It also covers the
 classes of the Mootant docs, such as `lead`, `callout`, `badges`, `terminal` and
 the diff and highlight lines of code blocks. Import it after `index.css` in the
@@ -261,7 +261,7 @@ variables, so code blocks follow the page theme. Pass it to
 `markdown.shikiConfig.theme` or to the `theme` prop of Astro's `Code` component.
 
 ```ts
-import { shikiTheme } from '@mootant/ui'
+import { shikiTheme } from '@mootant/design'
 import { defineConfig } from 'astro/config'
 
 export default defineConfig({
@@ -285,12 +285,12 @@ export default defineConfig({
 
 Components send nothing to analytics. They report what a user does, such as
 opening search or copying a command, and the site passes these actions to its
-own analytics with `onTrack` from `@mootant/ui/client`. The callback receives
-the name of each action.
+own analytics with `onTrack` from `@mootant/design/client`. The callback
+receives the name of each action.
 
 ```astro
 <script>
-  import { onTrack } from '@mootant/ui/client'
+  import { onTrack } from '@mootant/design/client'
 
   onTrack(name => {
     window.fathom?.trackEvent(name)
@@ -312,22 +312,22 @@ function that stops the reports.
 
 ## Resources
 
-| Import path                      | Contents                                                                                                                                                                       |
-| -------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `@mootant/ui`                    | Build helpers: `shikiTheme`, `rehypeSearchSections` and `getSearchDocuments`, with the `SearchDocument` and `SearchSection` types.                                             |
-| `@mootant/ui/client`             | Browser helpers: `onTrack`, which passes the actions that components report to the site's analytics.                                                                           |
-| `@mootant/ui/components/*.astro` | Individual Astro components such as `Badge.astro` and `Container.astro`.                                                                                                       |
-| `@mootant/ui/styles/*.css`       | Individual style sheets. Import `article.css` for Markdown content and `scrollbar.css` for elements marked with `data-scrollbar`, both separately.                             |
-| `@mootant/ui/icons/*.svg`        | Individual SVG icons such as `github.svg` and `copy.svg`.                                                                                                                      |
-| `@mootant/ui/branding/*.svg`     | Adaptive `logo.svg` and `wordmark.svg`, plus fixed `-light` and `-dark` versions of each. Without the color variables, as in `<img>`, the adaptive files use the light colors. |
-| `@mootant/ui/fonts/*.woff2`      | Sora regular and bold and JetBrains Mono regular.                                                                                                                              |
+| Import path                          | Contents                                                                                                                                                                       |
+| ------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `@mootant/design`                    | Build helpers: `shikiTheme`, `rehypeSearchSections` and `getSearchDocuments`, with the `SearchDocument` and `SearchSection` types.                                             |
+| `@mootant/design/client`             | Browser helpers: `onTrack`, which passes the actions that components report to the site's analytics.                                                                           |
+| `@mootant/design/components/*.astro` | Individual Astro components such as `Badge.astro` and `Container.astro`.                                                                                                       |
+| `@mootant/design/styles/*.css`       | Individual style sheets. Import `article.css` for Markdown content and `scrollbar.css` for elements marked with `data-scrollbar`, both separately.                             |
+| `@mootant/design/icons/*.svg`        | Individual SVG icons such as `github.svg` and `copy.svg`.                                                                                                                      |
+| `@mootant/design/branding/*.svg`     | Adaptive `logo.svg` and `wordmark.svg`, plus fixed `-light` and `-dark` versions of each. Without the color variables, as in `<img>`, the adaptive files use the light colors. |
+| `@mootant/design/fonts/*.woff2`      | Sora regular and bold and JetBrains Mono regular.                                                                                                                              |
 
 If you write your own `<head>`, preload fonts using the same asset URLs as the
 style sheet.
 
 ```astro
 ---
-import sora from '@mootant/ui/fonts/sora-regular.woff2?url'
+import sora from '@mootant/design/fonts/sora-regular.woff2?url'
 ---
 
 <link
@@ -345,7 +345,7 @@ Node.js tools can read the same source files when generating a document.
 import { readFile } from 'node:fs/promises'
 
 const icon = await readFile(
-  new URL(import.meta.resolve('@mootant/ui/icons/copy.svg')),
+  new URL(import.meta.resolve('@mootant/design/icons/copy.svg')),
   'utf8',
 )
 ```

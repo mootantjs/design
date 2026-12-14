@@ -1,6 +1,6 @@
 {
-  "name": "@mootant/ui",
-  "version": "0.1.0",
+  "name": "@mootant/design",
+  "version": "0.0.1",
   "description": "Astro components, styles, icons and fonts for Mootant",
   "keywords": [
     "astro-component",
@@ -8,7 +8,7 @@
     "ui"
   ],
   "homepage": "https://mootant.org",
-  "repository": "mootantjs/ui",
+  "repository": "mootantjs/design",
   "license": "MIT",
   "author": "Azat S. <to@azat.io>",
   "type": "module",

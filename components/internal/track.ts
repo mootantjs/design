@@ -16,7 +16,7 @@ export interface TrackDetail {
 /**
  * Reports a user action, such as a copied command, with a bubbling
  * `mootant:track` event. Components send nothing to analytics themselves: a
- * site passes its analytics with `onTrack` from `@mootant/ui/client`.
+ * site passes its analytics with `onTrack` from `@mootant/design/client`.
  *
  * @param target - Element of the action.
  * @param name - Name of the action, such as `search: opened`.
