@@ -137,7 +137,7 @@ jobs:
           path: dist
 
       - name: Publish Release Archive
-        run: npm publish dist/*.tgz --access public --ignore-scripts
+        run: npm publish ./dist/*.tgz --access public --ignore-scripts
 
   release:
     name: Release
