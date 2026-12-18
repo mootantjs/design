@@ -22,6 +22,7 @@ let Tag: 'span' | 'a' = href ? 'a' : 'span'
 <Tag
   data-track={trackEvent ?? (href ? 'release notes: opened' : undefined)}
   class:list={['version-badge', className]}
+  target="_blank"
   {href}
   {...attributes}
 >
