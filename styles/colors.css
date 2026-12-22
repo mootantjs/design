@@ -17,6 +17,7 @@
   --color-border-brand: oklch(88.71% 0.2145 125.57deg);
   --color-border-primary: oklch(87.93% 0.0113 89.73deg);
   --color-border-secondary: oklch(20.5% 0.0081 274.52deg);
+  --color-border-focus: oklch(56.01% 0.147 125.57deg);
   --color-overlay-brand: oklch(90% 0.2145 125.57deg / 30%);
   --color-overlay-primary: oklch(20.5% 0.0081 274.52deg / 25%);
   --color-shadow-primary: oklch(0% 0 0deg / 25%);
@@ -73,6 +74,7 @@
     --color-border-brand: oklch(88.71% 0.2145 125.57deg);
     --color-border-primary: oklch(29.01% 0.0092 276.8deg);
     --color-border-secondary: oklch(96% 0.0083 91.48deg);
+    --color-border-focus: oklch(88.71% 0.2145 125.57deg);
     --color-overlay-brand: oklch(90% 0.2145 125.57deg / 30%);
     --color-overlay-primary: oklch(10% 0.0081 274.52deg / 60%);
     --color-shadow-primary: oklch(0% 0 0deg / 25%);

@@ -107,7 +107,7 @@ let {
     }
 
     &:has(.text:focus-visible) {
-      box-shadow: 0 0 0 3px var(--color-border-brand);
+      box-shadow: 0 0 0 3px var(--color-border-focus);
     }
   }
 
@@ -131,6 +131,10 @@ let {
   .prompt {
     color: var(--color-code-ansi-bright-black);
     user-select: none;
+  }
+
+  .copy-button {
+    flex-shrink: 0;
   }
 
   .status {

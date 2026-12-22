@@ -127,7 +127,7 @@ a {
   &:focus-visible {
     text-decoration: none;
     background: var(--color-overlay-brand);
-    box-shadow: 0 0 0 3px var(--color-border-brand);
+    box-shadow: 0 0 0 3px var(--color-border-focus);
   }
 }
 
@@ -153,7 +153,7 @@ a {
 
   &:focus-visible {
     background: var(--color-overlay-brand);
-    border-color: var(--color-border-brand);
+    border-color: var(--color-border-focus);
   }
 }
 
@@ -236,7 +236,7 @@ pre {
     z-index: 1;
     outline: 2px solid transparent;
     outline-offset: 2px;
-    box-shadow: 0 0 0 3px var(--color-border-brand);
+    box-shadow: 0 0 0 3px var(--color-border-focus);
   }
 
   &::-webkit-scrollbar {
@@ -374,7 +374,7 @@ kbd {
   &:focus-visible {
     color: var(--color-content-primary);
     background: var(--color-overlay-brand);
-    box-shadow: 0 0 0 3px var(--color-border-brand);
+    box-shadow: 0 0 0 3px var(--color-border-focus);
   }
 
   &[data-copied] {

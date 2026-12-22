@@ -524,7 +524,7 @@ let indexHref =
       color: var(--color-content-primary);
       outline-style: solid;
       background: var(--color-overlay-brand);
-      box-shadow: 0 0 0 3px var(--color-border-brand);
+      box-shadow: 0 0 0 3px var(--color-border-focus);
     }
 
     /* Narrower headers have room only for a button like the others. */
@@ -607,7 +607,7 @@ let indexHref =
     }
 
     &:has(.input:focus-visible) {
-      border-color: var(--color-border-brand);
+      border-color: var(--color-border-focus);
     }
 
     &::backdrop {
@@ -676,7 +676,7 @@ let indexHref =
     &:focus-visible {
       color: var(--color-content-primary);
       background: var(--color-overlay-brand);
-      box-shadow: 0 0 0 3px var(--color-border-brand);
+      box-shadow: 0 0 0 3px var(--color-border-focus);
     }
   }
 
