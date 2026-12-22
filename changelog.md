@@ -1,5 +1,23 @@
 # Changelog
 
+## v0.2.0
+
+[compare changes](https://github.com/mootantjs/design/compare/v0.1.2...v0.2.0)
+
+### 🚀 Features
+
+- Add badge color for secondary backgrounds
+  ([b0e97a2](https://github.com/mootantjs/design/commit/b0e97a2))
+
+### 🐞 Bug Fixes
+
+- Open version badge link in new tab
+  ([3f4b004](https://github.com/mootantjs/design/commit/3f4b004))
+
+### ❤️ Contributors
+
+- Azat S. ([@azat-io](https://github.com/azat-io))
+
 ## v0.1.2
 
 [compare changes](https://github.com/mootantjs/design/compare/v0.1.1...v0.1.2)
