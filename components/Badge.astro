@@ -9,11 +9,13 @@ type Props = (
     } & HTMLAttributes<'span'>)
   | (Omit<HTMLAttributes<'a'>, 'href'> & { href: string })
 ) & {
+  color?: 'secondary' | 'primary'
   font?: 'base' | 'code'
   icon?: SvgComponent
 }
 
 let {
+  color = 'secondary',
   class: className,
   font = 'code',
   icon: Icon,
@@ -29,7 +31,12 @@ let Tag: 'span' | 'a' = href ? 'a' : 'span'
 <Tag
   class:list={[
     'badge',
-    { 'font-base': font === 'base', 'card-link': href, static: !href },
+    {
+      'font-base': font === 'base',
+      primary: color === 'primary',
+      'card-link': href,
+      static: !href,
+    },
     className,
   ]}
   rel={rel ?? (target === '_blank' ? 'noopener noreferrer' : undefined)}
@@ -63,6 +70,22 @@ let Tag: 'span' | 'a' = href ? 'a' : 'span'
   .static {
     background: var(--color-background-secondary);
     border: 1px solid var(--color-border-primary);
+  }
+
+  .primary {
+    background: var(--color-background-primary);
+
+    &.card-link {
+      @media (hover: hover) {
+        &:hover {
+          background: var(--color-background-primary-hover);
+        }
+      }
+
+      &:focus-visible {
+        background: var(--color-overlay-brand);
+      }
+    }
   }
 
   .font-base {
