@@ -1,5 +1,22 @@
 # Changelog
 
+## v0.2.1
+
+[compare changes](https://github.com/mootantjs/design/compare/v0.2.0...v0.2.1)
+
+### 🚀 Features
+
+- Add bun icon ([2692375](https://github.com/mootantjs/design/commit/2692375))
+
+### 🐞 Bug Fixes
+
+- Make focus rings visible and keep command copy button size
+  ([549cd76](https://github.com/mootantjs/design/commit/549cd76))
+
+### ❤️ Contributors
+
+- Azat S. ([@azat-io](https://github.com/azat-io))
+
 ## v0.2.0
 
 [compare changes](https://github.com/mootantjs/design/compare/v0.1.2...v0.2.0)
