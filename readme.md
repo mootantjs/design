@@ -145,16 +145,19 @@ static site without the `site` setting, pass an absolute `canonical` URL. Use
 `title` for the page title and `image` for its social preview. Place the site's
 manifest, sitemap, Markdown alternate links or additional social metadata inside
 `Head` alongside the favicon. When your Astro config enables `security.csp`,
-pass `csp` to `Head` to include the early theme script's hash in the site's
-policy.
+pass `csp` to `Head`. On prerendered pages it adds the hashes of the inline
+scripts, which restore the theme and the scroll position of `Sidebar` before
+paint, to the site's policy. A page rendered on demand sends its policy before
+`Head` renders, so the policy blocks these scripts there. To let them run, turn
+streaming off, with `experimentalDisableStreaming` in the Node adapter.
 
 `Header` uses the same links on desktop and mobile. Set `current: true` on the
 active link. The `brand` slot replaces the default `Wordmark` and
-`mobile-navigation` accepts a site's sidebar. `HeaderTools` and `VersionBadge`
-can also be used separately. Pass `githubHref` to the tools and `version` and an
-optional `href` to the badge. The skip link points to `#main-content` by
-default. Set `skipHref` on the header or `href` on a standalone `SkipToContent`
-to use another target.
+`mobile-navigation` takes a [`Sidebar`](#sidebar), which stands in for the links
+on small screens. `HeaderTools` and `VersionBadge` can also be used separately.
+Pass `githubHref` to the tools and `version` and an optional `href` to the
+badge. The skip link points to `#main-content` by default. Set `skipHref` on the
+header or `href` on a standalone `SkipToContent` to use another target.
 
 `Body` renders a notice above the header when you supply content in its `banner`
 slot.
@@ -175,6 +178,7 @@ can translate them.
 | `SkipToContent`   | `label` or the default slot                                                                                      |
 | `Footer`          | `homeLabel`, `navigationLabel`, `socialLabel`                                                                    |
 | `Breadcrumbs`     | `aria-label`, `homeLabel`                                                                                        |
+| `Sidebar`         | `aria-label`                                                                                                     |
 | `TableOfContents` | `label`, which is both its heading and the name of its navigation                                                |
 | `Command`         | `copyLabel` for the button and `copiedLabel`, which screen readers announce after a copy                         |
 | `Search`          | `label`, `placeholder`, `closeLabel`, `resultsLabel` and the messages `loadingText`, `emptyText` and `errorText` |
@@ -279,7 +283,54 @@ export default defineConfig({
 | `Command`         | Pass the shell command in `command`. The copy button copies the command without the prompt. Set `copyEvent` to name its analytics event. |
 | `MutantDiff`      | Pass the original code in `before` and the changed code in `after`.                                                                      |
 | `MutatorCards`    | Pass `mutators` in display order. Each item has `title`, `href`, `shortDescription` and an `example` with `before` and `after`.          |
+| `Sidebar`         | Pass the pages of the site in `sections` and the address of the open page in `current`. See [Sidebar](#sidebar).                         |
 | `TableOfContents` | Pass Astro Markdown `headings`. The component links to the page's level two and three heading IDs.                                       |
+
+#### Sidebar
+
+`sections` lists groups of pages in reading order. Each group has a `title` and
+`links` (`title` and `href`), and a group with a page of its own has its address
+in `href`. The link whose `href` equals `current` is marked as the open page.
+
+```astro
+---
+import Sidebar from '@mootant/design/components/Sidebar.astro'
+import Header from '@mootant/design/components/Header.astro'
+import '@mootant/design/styles/scrollbar.css'
+
+const { links, sections } = Astro.props
+const current = Astro.url.pathname.replace(/\.html$/, '')
+---
+
+<Header {links}>
+  <Sidebar
+    slot="mobile-navigation"
+    {sections}
+    {current}
+    mobile
+  />
+</Header>
+<div class="layout">
+  <Sidebar
+    {sections}
+    {current}
+  />
+  <main
+    id="main-content"
+    tabindex="-1"
+  >
+    <slot />
+  </main>
+</div>
+```
+
+The sidebar shows on screens from 800px wide, and the layout sets the width of
+its column. The copy with `mobile` is for the menu of `Header` on smaller
+screens. The sidebar keeps its scroll position from page to page, separately for
+each `base` of the sites on one domain.
+
+With `build.format: 'file'`, `Astro.url.pathname` ends in `.html` in the build,
+so remove the extension as above when your links have none.
 
 ### Analytics
 

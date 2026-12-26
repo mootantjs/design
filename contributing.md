@@ -53,6 +53,11 @@ Components do not call analytics. Report a user action with `track()` from
 passes both to its analytics with `onTrack`. Name an action after an object and
 what happened to it, such as `search: opened`.
 
+A script that must run before paint is a function in `components/internal/` that
+uses nothing from outside its body. Embed it with `toInlineScript()` and
+`is:inline`, and add it to the list in `Head.astro`: with `csp`, `Head` adds the
+hashes of these scripts to the policy of the site.
+
 Keep component-specific styles in the `.astro` file and use the existing color,
 size and spacing variables from `styles/`. Add a variable to `styles/colors.css`
 instead of writing a color in a component. To check a visual change, render the

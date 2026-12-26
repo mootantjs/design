@@ -11,6 +11,7 @@ export default defineConfig({
     'mootantjs',
     'opencode',
     'prerendered',
+    'prerenderingchange',
     'qoder',
     'qwen',
     'shiki',

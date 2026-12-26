@@ -1,6 +1,8 @@
 ---
+import { restoreSidebarScroll } from './internal/restore-sidebar-scroll'
 import jetbrainsMono from '../fonts/jetbrains-mono.woff2?url'
 import { initializeTheme } from './internal/initialize-theme'
+import { toInlineScript } from './internal/to-inline-script'
 import soraRegular from '../fonts/sora-regular.woff2?url'
 import soraBold from '../fonts/sora-bold.woff2?url'
 
@@ -36,7 +38,7 @@ let {
    each theme, `--color-background-primary` from `styles/colors.css`. */
 const THEME_COLORS = { light: '#f4f2ec', dark: '#16171b' }
 
-let themeScript = `(${initializeTheme.toString()})()`
+let themeScript = toInlineScript(initializeTheme)
 /* With `build.format: 'file'` the page address ends in `.html`, which servers
    leave out of the public address: `/guide/intro.html` is `/guide/intro`. */
 let pathname = Astro.url.pathname
@@ -54,14 +56,19 @@ let pageUrl = origin && new URL(pathname, origin)
 let canonicalUrl = canonical ? URL.parse(canonical, pageUrl) : pageUrl
 let imageUrl = image && URL.parse(image, canonicalUrl ?? pageUrl)
 
+/* Astro leaves inline scripts out of the policy. The script of Sidebar is here
+   too, so that a site turns the policy on in one place. */
 if (csp) {
   let encoder = new TextEncoder()
-  let digest = await crypto.subtle.digest(
-    'SHA-256',
-    encoder.encode(themeScript),
+  let digests = await Promise.all(
+    [themeScript, toInlineScript(restoreSidebarScroll)].map(script =>
+      crypto.subtle.digest('SHA-256', encoder.encode(script)),
+    ),
   )
-  let hash = btoa(String.fromCharCode(...new Uint8Array(digest)))
-  Astro.csp?.insertScriptHash(`sha256-${hash}`)
+  for (let digest of digests) {
+    let hash = btoa(String.fromCharCode(...new Uint8Array(digest)))
+    Astro.csp?.insertScriptHash(`sha256-${hash}`)
+  }
 }
 ---
 

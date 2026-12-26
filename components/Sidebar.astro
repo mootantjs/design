@@ -1,0 +1,199 @@
+---
+import type { HTMLAttributes } from 'astro/types'
+
+import { restoreSidebarScroll } from './internal/restore-sidebar-scroll'
+import { toInlineScript } from './internal/to-inline-script'
+import Typography from './Typography.astro'
+
+type Props = {
+  /**
+   * Groups of pages. A group with a page of its own has its address in `href`.
+   */
+  sections: readonly {
+    links: readonly { title: string; href: string }[]
+    title: string
+    href?: string
+  }[]
+
+  /**
+   * Whether this is the copy for the menu that `Header` has on small screens.
+   */
+  mobile?: boolean
+
+  /**
+   * Address of the current page, the same as in `sections`.
+   */
+  current: string
+} & HTMLAttributes<'nav'>
+
+let {
+  'aria-label': label = 'Docs',
+  class: className,
+  mobile = false,
+  sections,
+  current,
+  ...attributes
+} = Astro.props
+---
+
+<nav
+  class:list={['sidebar', { mobile }, className]}
+  aria-label={label}
+  {...attributes}
+>
+  <div
+    data-mootant-sidebar={mobile ? undefined : import.meta.env.BASE_URL}
+    data-scrollbar={mobile ? undefined : ''}
+    class="content"
+  >
+    {sections.map(({ links, title, href }) => {
+      /* A group can share the address of its first page. Then only the page is
+         marked. */
+      let isCurrent =
+        href === current && links.every(link => link.href !== href)
+      return (
+        <div>
+          <Typography
+            color="primary"
+            size="s"
+            tag="h2"
+            bold
+          >
+            {href ?
+              <a
+                aria-current={isCurrent ? 'page' : undefined}
+                class="title title-link"
+                {href}
+              >
+                {title}
+              </a>
+            : <span class="title">{title}</span>}
+          </Typography>
+          {links.length > 0 && (
+            <ul class="list">
+              {links.map(link => (
+                <li class="item">
+                  <a
+                    aria-current={link.href === current ? 'page' : undefined}
+                    class="nav-link link"
+                    href={link.href}
+                  >
+                    {link.title}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          )}
+        </div>
+      )
+    })}
+  </div>
+  {!mobile && (
+    <script
+      set:html={toInlineScript(restoreSidebarScroll)}
+      is:inline
+    />
+  )}
+</nav>
+
+<script>
+  import { showScrollbarOnScroll } from './internal/show-scrollbar-on-scroll'
+
+  let scrollArea = document.querySelector<HTMLElement>('[data-mootant-sidebar]')
+  if (scrollArea) {
+    showScrollbarOnScroll(scrollArea)
+  }
+</script>
+
+<style>
+  .sidebar {
+    display: none;
+
+    @media (width >= 800px) {
+      display: block;
+      border-inline-end: 1px solid var(--color-border-primary);
+    }
+  }
+
+  .mobile {
+    display: block;
+
+    @media (width >= 800px) {
+      display: none;
+    }
+  }
+
+  /* Safari before 26 has no `overflow-block`. */
+  .content {
+    display: flex;
+    flex-flow: column nowrap;
+    gap: var(--space-m);
+
+    @media (width >= 800px) {
+      position: sticky;
+      inset-block-start: var(--header-block-size);
+      max-block-size: calc(100dvb - var(--header-block-size));
+      padding-block: var(--space-l);
+      padding-inline: var(--space-2xs) var(--space-s);
+      margin-inline-start: calc(0px - var(--space-s) - var(--space-2xs));
+      overflow: auto;
+      scrollbar-width: thin;
+    }
+  }
+
+  .title {
+    display: block;
+    padding: var(--space-2xs) var(--space-s);
+  }
+
+  .title-link {
+    color: inherit;
+    text-decoration: none;
+
+    @media (hover: hover) {
+      &:hover {
+        background: var(--color-background-primary-hover);
+      }
+    }
+
+    &[aria-current='page'] {
+      color: var(--color-content-brand);
+    }
+  }
+
+  /* The highlight stays for a moment after the pointer leaves a link and then
+     fades, so a pointer that moves along the list has a trail. It appears faster
+     than it fades, or a quick pointer would leave almost no trail. Only the
+     background waits: the color also changes with the theme and would lag. */
+  .title-link,
+  .link {
+    @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+      transition:
+        color 150ms,
+        background 150ms 50ms,
+        box-shadow 150ms;
+
+      &:hover,
+      &:focus-visible {
+        transition-delay: 0s;
+        transition-duration: 75ms;
+      }
+    }
+  }
+
+  .list {
+    padding-inline-start: 0;
+    margin-block: 0;
+    list-style-type: '';
+  }
+
+  .item {
+    margin-block: 0;
+  }
+
+  .link {
+    display: block;
+    padding: var(--space-2xs) var(--space-s);
+    font: var(--font-xs);
+  }
+</style>

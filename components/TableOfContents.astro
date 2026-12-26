@@ -65,21 +65,13 @@ let items = headings.filter(({ depth }) => depth === 2 || depth === 3)
 )}
 
 <script>
+  import { showScrollbarOnScroll } from './internal/show-scrollbar-on-scroll'
+
   for (let navigation of document.querySelectorAll<HTMLElement>(
     '[data-mootant-toc]',
   )) {
-    let scrollArea = navigation.querySelector<HTMLElement>('[data-scrollbar]')!
-    let hideTimer: ReturnType<typeof setTimeout> | undefined
-    scrollArea.addEventListener(
-      'scroll',
-      () => {
-        scrollArea.dataset['scrolling'] = ''
-        clearTimeout(hideTimer)
-        hideTimer = setTimeout(() => {
-          delete scrollArea.dataset['scrolling']
-        }, 700)
-      },
-      { passive: true },
+    showScrollbarOnScroll(
+      navigation.querySelector<HTMLElement>('[data-scrollbar]')!,
     )
     let list = navigation.querySelector<HTMLUListElement>('.list')
     let indicator = navigation.querySelector<SVGSVGElement>('.indicator')
