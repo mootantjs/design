@@ -1,5 +1,20 @@
 # Changelog
 
+## v0.3.0
+
+[compare changes](https://github.com/mootantjs/design/compare/v0.2.1...v0.3.0)
+
+### 🚀 Features
+
+- Replace tabler icons with phosphor icons
+  ([4adee7d](https://github.com/mootantjs/design/commit/4adee7d))
+- Add sidebar component
+  ([9d38887](https://github.com/mootantjs/design/commit/9d38887))
+
+### ❤️ Contributors
+
+- Azat S. ([@azat-io](https://github.com/azat-io))
+
 ## v0.2.1
 
 [compare changes](https://github.com/mootantjs/design/compare/v0.2.0...v0.2.1)
