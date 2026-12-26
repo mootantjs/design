@@ -1,16 +1,13 @@
 <svg
   xmlns="http://www.w3.org/2000/svg"
-  viewBox="0 0 24 24"
+  viewBox="0 0 256 256"
   fill="none"
   stroke="currentColor"
-  stroke-width="1.25"
+  stroke-width="16"
   stroke-linecap="round"
   stroke-linejoin="round"
 >
   <path
-    stroke="none"
-    d="M0 0h24v24H0z"
-    fill="none"
+    d="M72,39.88V216.12a8,8,0,0,0,12.15,6.69l144.08-88.12a7.82,7.82,0,0,0,0-13.38L84.15,33.19A8,8,0,0,0,72,39.88Z"
   />
-  <path d="M7 4v16l13 -8l-13 -8" />
 </svg>

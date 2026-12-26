@@ -1,22 +1,16 @@
 <svg
   xmlns="http://www.w3.org/2000/svg"
-  viewBox="0 0 24 24"
+  viewBox="0 0 256 256"
   fill="none"
   stroke="currentColor"
-  stroke-width="1.25"
+  stroke-width="16"
   stroke-linecap="round"
   stroke-linejoin="round"
 >
   <path
-    stroke="none"
-    d="M0 0h24v24H0z"
-    fill="none"
+    d="M200,224H56a8,8,0,0,1-8-8V40a8,8,0,0,1,8-8h96l56,56V216A8,8,0,0,1,200,224Z"
   />
-  <path d="M14 3v4a1 1 0 0 0 1 1h4" />
-  <path
-    d="M17 21h-10a2 2 0 0 1 -2 -2v-14a2 2 0 0 1 2 -2h7l5 5v11a2 2 0 0 1 -2 2"
-  />
-  <path d="M9 9l1 0" />
-  <path d="M9 13l6 0" />
-  <path d="M9 17l6 0" />
+  <path d="M152,32V88H208" />
+  <path d="M96,136H160" />
+  <path d="M96,168H160" />
 </svg>

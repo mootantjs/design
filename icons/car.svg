@@ -1,15 +1,17 @@
 <svg
   xmlns="http://www.w3.org/2000/svg"
-  viewBox="0 0 24 24"
+  viewBox="0 0 256 256"
   fill="none"
   stroke="currentColor"
-  stroke-width="1.25"
+  stroke-width="16"
   stroke-linecap="round"
   stroke-linejoin="round"
 >
-  <path d="M5 17a2 2 0 1 0 4 0a2 2 0 1 0 -4 0" />
-  <path d="M15 17a2 2 0 1 0 4 0a2 2 0 1 0 -4 0" />
+  <path d="M40,176a24,24,0,1,0,48,0a24,24,0,1,0-48,0Z" />
+  <path d="M168,176a24,24,0,1,0,48,0a24,24,0,1,0-48,0Z" />
+  <path d="M88,176H168" />
   <path
-    d="M5 17h-2v-6l2 -5h9l4 5h1a2 2 0 0 1 2 2v4h-2m-4 0h-6m-6 -6h15m-6 0v-5"
+    d="M216,176h24a8,8,0,0,0,8-8V128a8,8,0,0,0-8-8H208L162.34,74.34A8,8,0,0,0,156.69,72H44.28a8,8,0,0,0-6.65,3.56L8,120v48a8,8,0,0,0,8,8H40"
   />
+  <path d="M208,120H8" />
 </svg>
