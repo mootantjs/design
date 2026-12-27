@@ -32,6 +32,11 @@ let {
 <style>
   .lead {
     text-wrap: balance;
+
+    /* As much smaller than the text around it as code in body text is. */
+    & :global(code) {
+      font-size: 0.89em;
+    }
   }
 
   .quote {
